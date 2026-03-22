@@ -1,0 +1,1925 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FINN 6216 · Exam Prep</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Inconsolata:wght@400;500;600&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ─────────────────────────────────────────────
+   TOKENS
+───────────────────────────────────────────── */
+:root {
+  --bg:        #f5f3ef;
+  --surface:   #ffffff;
+  --surface2:  #f9f8f5;
+  --border:    #e4e0d8;
+  --border2:   #d0ccc2;
+  --ink:       #1c1a17;
+  --ink2:      #3f3c36;
+  --ink3:      #6b6560;
+  --ink4:      #a09890;
+  --ink5:      #cec8bf;
+  --rust:      #b84a2e;
+  --rust-bg:   #fdf0ec;
+  --rust-mid:  #e07055;
+  --navy:      #1d3461;
+  --navy-bg:   #eef2f8;
+  --navy-mid:  #3d5a8a;
+  --gold:      #9a6d0a;
+  --gold-bg:   #fdf6e3;
+  --gold-mid:  #c49020;
+  --green:     #2a5c45;
+  --green-bg:  #edf7f1;
+  --green-mid: #3d8a62;
+  --red:       #c0392b;
+  --red-bg:    #fdf0ee;
+  --serif:     'Lora', Georgia, serif;
+  --mono:      'Inconsolata', 'Courier New', monospace;
+  --sans:      'Outfit', system-ui, sans-serif;
+}
+
+/* ─────────────────────────────────────────────
+   RESET & BASE
+───────────────────────────────────────────── */
+*  { box-sizing: border-box; margin: 0; padding: 0; }
+html { height: 100%; }
+body {
+  font-family: var(--sans);
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 14px;
+  line-height: 1.65;
+  height: 100%;
+  overflow: hidden;
+}
+
+/* ─────────────────────────────────────────────
+   SCREEN ROUTER
+───────────────────────────────────────────── */
+.screen { display: none; height: 100vh; }
+.screen.active { display: flex; flex-direction: column; }
+
+/* ─────────────────────────────────────────────
+   ① HOME SCREEN
+───────────────────────────────────────────── */
+#home {
+  align-items: center;
+  justify-content: center;
+  background: var(--bg);
+  padding: 2rem;
+}
+
+.home-inner {
+  max-width: 580px;
+  width: 100%;
+  animation: fadeUp .45s ease both;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.home-eyebrow {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--ink4);
+  margin-bottom: 1.1rem;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.home-eyebrow::before {
+  content: '';
+  width: 28px; height: 1px;
+  background: var(--border2);
+}
+
+.home-title {
+  font-family: var(--serif);
+  font-size: 38px;
+  font-weight: 600;
+  line-height: 1.18;
+  color: var(--ink);
+  margin-bottom: .6rem;
+}
+.home-title em {
+  font-style: italic;
+  color: var(--rust);
+}
+
+.home-sub {
+  font-size: 15px;
+  color: var(--ink3);
+  margin-bottom: 2rem;
+  line-height: 1.7;
+}
+
+.mode-cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 1.5rem;
+}
+
+.mode-card {
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  padding: 1.25rem;
+  cursor: pointer;
+  transition: all .18s;
+  position: relative;
+  overflow: hidden;
+}
+.mode-card:hover {
+  border-color: var(--rust-mid);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0,0,0,.07);
+}
+.mode-card.selected {
+  border-color: var(--rust);
+  background: var(--rust-bg);
+}
+.mode-card .mc-icon { font-size: 22px; margin-bottom: .6rem; }
+.mode-card .mc-title {
+  font-family: var(--serif);
+  font-size: 15px;
+  font-weight: 600;
+  margin-bottom: .3rem;
+}
+.mode-card .mc-desc {
+  font-size: 12px;
+  color: var(--ink3);
+  line-height: 1.5;
+}
+
+.filter-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 1.25rem;
+}
+.fchip {
+  padding: 5px 14px;
+  border-radius: 20px;
+  border: 1.5px solid var(--border);
+  background: var(--surface);
+  font-family: var(--mono);
+  font-size: 11px;
+  cursor: pointer;
+  color: var(--ink3);
+  transition: all .15s;
+}
+.fchip:hover { border-color: var(--rust-mid); color: var(--rust); }
+.fchip.on {
+  background: var(--rust);
+  border-color: var(--rust);
+  color: #fff;
+}
+
+.home-stats {
+  display: flex;
+  gap: 20px;
+  padding: 12px 16px;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  margin-bottom: 1.25rem;
+}
+.hs-item { display: flex; flex-direction: column; gap: 1px; }
+.hs-val {
+  font-family: var(--mono);
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.hs-lbl { font-size: 10px; color: var(--ink4); text-transform: uppercase; letter-spacing: .06em; }
+
+.btn-start {
+  width: 100%;
+  padding: 13px 24px;
+  background: var(--rust);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-family: var(--sans);
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all .15s;
+  letter-spacing: .01em;
+}
+.btn-start:hover { background: #a04228; transform: translateY(-1px); box-shadow: 0 6px 20px rgba(184,74,46,.25); }
+
+/* ─────────────────────────────────────────────
+   ② EXAM SCREEN  (two-panel)
+───────────────────────────────────────────── */
+#exam {
+  flex-direction: row;
+  overflow: hidden;
+}
+
+/* ── FORMULA PANEL (right) ── */
+.formula-panel {
+  width: 320px;
+  min-width: 280px;
+  background: var(--surface);
+  border-left: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.fp-head {
+  padding: .85rem 1.1rem .7rem;
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+.fp-head-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 5px;
+}
+.fp-title {
+  font-family: var(--serif);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.fp-badge {
+  font-family: var(--mono);
+  font-size: 9px;
+  padding: 2px 7px;
+  border-radius: 8px;
+  background: var(--gold-bg);
+  color: var(--gold);
+  border: 1px solid var(--gold-mid);
+  letter-spacing: .04em;
+}
+.fp-search {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 5px 9px;
+}
+.fp-search input {
+  background: none;
+  border: none;
+  outline: none;
+  font-family: var(--sans);
+  font-size: 12px;
+  color: var(--ink);
+  flex: 1;
+}
+.fp-search input::placeholder { color: var(--ink5); }
+
+.fp-body { flex: 1; overflow-y: auto; padding: .5rem 0; }
+.fp-body::-webkit-scrollbar { width: 3px; }
+.fp-body::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+
+.fs-section { border-bottom: 1px solid var(--border); }
+.fs-sec-hdr {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 1.1rem;
+  cursor: pointer;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--ink2);
+  user-select: none;
+  transition: background .12s;
+}
+.fs-sec-hdr:hover { background: var(--surface2); }
+.fs-sec-hdr.highlighted { background: var(--gold-bg); color: var(--gold); }
+.fs-sec-hdr .arrow {
+  font-size: 9px;
+  color: var(--ink5);
+  transition: transform .18s;
+  flex-shrink: 0;
+}
+.fs-sec-hdr.open .arrow { transform: rotate(90deg); }
+
+.fs-sec-body { display: none; padding: .6rem 1.1rem .9rem; }
+.fs-sec-body.open { display: block; }
+
+.fs-formula {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  line-height: 1.9;
+  color: var(--ink2);
+  white-space: pre-wrap;
+  border-left: 2px solid var(--gold-mid);
+  padding-left: 9px;
+  margin: 5px 0 8px;
+}
+.fs-note {
+  font-size: 11px;
+  color: var(--ink3);
+  font-style: italic;
+  line-height: 1.5;
+  margin-bottom: 6px;
+}
+
+/* ── QUESTION PANEL (left) ── */
+.question-panel {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  min-width: 0;
+}
+
+/* topbar */
+.q-topbar {
+  padding: .7rem 1.5rem;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--surface);
+  flex-shrink: 0;
+}
+.q-topbar-left { display: flex; align-items: center; gap: 10px; flex: 1; min-width: 0; }
+.q-course {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--ink4);
+  white-space: nowrap;
+}
+.q-sep { width: 1px; height: 16px; background: var(--border2); flex-shrink: 0; }
+.q-progress-label {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--ink3);
+  white-space: nowrap;
+}
+.progress-bar {
+  flex: 1;
+  height: 3px;
+  background: var(--border);
+  border-radius: 2px;
+  overflow: hidden;
+  max-width: 200px;
+}
+.progress-fill {
+  height: 100%;
+  background: var(--rust);
+  border-radius: 2px;
+  transition: width .35s ease;
+}
+.q-topbar-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+.tbar-btn {
+  padding: 5px 12px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: transparent;
+  font-family: var(--sans);
+  font-size: 12px;
+  color: var(--ink3);
+  cursor: pointer;
+  transition: all .12s;
+  white-space: nowrap;
+}
+.tbar-btn:hover { background: var(--surface2); color: var(--ink); }
+.tbar-btn.danger { border-color: var(--red); color: var(--red); }
+.tbar-btn.danger:hover { background: var(--red-bg); }
+
+/* score pills */
+.score-pills { display: flex; gap: 5px; }
+.score-pill {
+  font-family: var(--mono);
+  font-size: 10px;
+  padding: 2px 8px;
+  border-radius: 10px;
+  border: 1px solid;
+  cursor: default;
+}
+.sp-got   { color: var(--green);  border-color: var(--green-mid);  background: var(--green-bg); }
+.sp-part  { color: var(--gold);   border-color: var(--gold-mid);   background: var(--gold-bg); }
+.sp-miss  { color: var(--red);    border-color: var(--red);        background: var(--red-bg); }
+
+/* question body */
+.q-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 2rem 2.5rem 2rem 2rem;
+}
+.q-body::-webkit-scrollbar { width: 4px; }
+.q-body::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+
+.q-section-label {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--ink4);
+  margin-bottom: .55rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.q-section-label::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+.q-num {
+  font-family: var(--serif);
+  font-size: 13px;
+  color: var(--ink3);
+  margin-bottom: .3rem;
+}
+
+.q-text {
+  font-family: var(--serif);
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1.55;
+  color: var(--ink);
+  margin-bottom: 1.5rem;
+}
+
+/* diff + cat badges */
+.q-meta { display: flex; gap: 8px; margin-bottom: 1.25rem; flex-wrap: wrap; }
+.q-badge {
+  font-family: var(--mono);
+  font-size: 10px;
+  padding: 2px 9px;
+  border-radius: 10px;
+  border: 1px solid;
+}
+.diff-e { color: var(--green); border-color: var(--green-mid); background: var(--green-bg); }
+.diff-m { color: var(--gold);  border-color: var(--gold-mid);  background: var(--gold-bg); }
+.diff-h { color: var(--red);   border-color: var(--red);       background: var(--red-bg); }
+.cat-badge { color: var(--navy); border-color: var(--navy-mid); background: var(--navy-bg); }
+
+/* ── HINT BOX ── */
+.hint-reveal-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  background: var(--gold-bg);
+  border: 1.5px solid var(--gold-mid);
+  border-radius: 8px;
+  font-family: var(--sans);
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--gold);
+  cursor: pointer;
+  transition: all .15s;
+  width: 100%;
+  text-align: left;
+  margin-bottom: 1rem;
+}
+.hint-reveal-btn:hover { background: #fdf0d0; }
+.hint-reveal-btn .hb-icon { font-size: 15px; flex-shrink: 0; }
+.hint-reveal-btn .hb-chevron { margin-left: auto; font-size: 11px; transition: transform .2s; }
+.hint-reveal-btn.open .hb-chevron { transform: rotate(180deg); }
+
+.hint-box {
+  display: none;
+  background: var(--gold-bg);
+  border: 1.5px solid var(--gold-mid);
+  border-top: none;
+  border-radius: 0 0 8px 8px;
+  padding: 12px 16px 14px;
+  margin-top: -1rem;
+  margin-bottom: 1rem;
+  animation: slideDown .2s ease;
+}
+.hint-box.open { display: block; }
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.hb-label {
+  font-family: var(--mono);
+  font-size: 9.5px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 8px;
+}
+.hb-formulas {
+  font-family: var(--mono);
+  font-size: 12px;
+  line-height: 1.9;
+  color: var(--ink2);
+  white-space: pre-wrap;
+  border-left: 3px solid var(--gold-mid);
+  padding-left: 12px;
+  margin-bottom: 6px;
+}
+.hb-note {
+  font-size: 12px;
+  color: var(--gold);
+  font-style: italic;
+  line-height: 1.5;
+}
+
+/* ── ANSWER PANEL ── */
+.answer-toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  background: var(--navy-bg);
+  border: 1.5px solid var(--navy-mid);
+  border-radius: 8px;
+  font-family: var(--sans);
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--navy);
+  cursor: pointer;
+  transition: all .15s;
+  width: 100%;
+  text-align: left;
+  margin-bottom: 1rem;
+}
+.answer-toggle:hover { background: #dce8f5; }
+.answer-toggle .at-chevron { margin-left: auto; font-size: 11px; transition: transform .2s; }
+.answer-toggle.open .at-chevron { transform: rotate(180deg); }
+
+.answer-box {
+  display: none;
+  border: 1.5px solid var(--navy-mid);
+  border-radius: 8px;
+  overflow: hidden;
+  margin-bottom: 1.25rem;
+  animation: slideDown .2s ease;
+}
+.answer-box.open { display: block; }
+
+.answer-box-head {
+  padding: 8px 14px;
+  background: var(--navy-bg);
+  border-bottom: 1px solid var(--navy-mid);
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--navy-mid);
+}
+.answer-box-body {
+  padding: 14px 16px;
+  background: var(--surface);
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--ink2);
+}
+.answer-box-body .key { font-weight: 600; color: var(--ink); }
+.answer-box-body .formula-line {
+  font-family: var(--mono);
+  font-size: 12px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--navy-mid);
+  border-radius: 4px;
+  padding: 7px 12px;
+  margin: 7px 0;
+  color: var(--navy);
+  line-height: 1.8;
+  white-space: pre-wrap;
+  display: block;
+}
+.answer-box-body .warn {
+  background: var(--red-bg);
+  border: 1px solid rgba(192,57,43,.2);
+  border-radius: 5px;
+  padding: 8px 12px;
+  margin: 8px 0;
+  color: var(--red);
+  font-size: 12px;
+  line-height: 1.55;
+}
+.answer-box-body .note {
+  background: var(--green-bg);
+  border: 1px solid rgba(42,92,69,.2);
+  border-radius: 5px;
+  padding: 8px 12px;
+  margin: 8px 0;
+  color: var(--green);
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+/* ── SELF-GRADE ── */
+.grade-row {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 1.5rem;
+}
+.grade-btn {
+  flex: 1;
+  padding: 8px;
+  border-radius: 7px;
+  border: 1.5px solid;
+  background: transparent;
+  font-family: var(--sans);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all .13s;
+}
+.gb-got   { border-color: var(--green-mid); color: var(--green); }
+.gb-got:hover   { background: var(--green-bg); }
+.gb-part  { border-color: var(--gold-mid); color: var(--gold); }
+.gb-part:hover  { background: var(--gold-bg); }
+.gb-miss  { border-color: var(--red); color: var(--red); }
+.gb-miss:hover  { background: var(--red-bg); }
+
+/* ── NAV FOOTER ── */
+.q-footer {
+  padding: .85rem 2rem;
+  border-top: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--surface);
+  flex-shrink: 0;
+}
+.nav-btn {
+  padding: 7px 18px;
+  border-radius: 7px;
+  border: 1.5px solid var(--border2);
+  background: var(--surface);
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink2);
+  cursor: pointer;
+  transition: all .13s;
+}
+.nav-btn:hover:not(:disabled) { background: var(--surface2); border-color: var(--ink4); }
+.nav-btn:disabled { opacity: .3; cursor: not-allowed; }
+.nav-btn.primary {
+  background: var(--rust);
+  border-color: var(--rust);
+  color: #fff;
+}
+.nav-btn.primary:hover:not(:disabled) { background: #a04228; }
+.q-idx-display {
+  flex: 1;
+  text-align: center;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--ink4);
+}
+
+/* ─────────────────────────────────────────────
+   ③ RESULTS SCREEN
+───────────────────────────────────────────── */
+#results {
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  background: var(--bg);
+  overflow-y: auto;
+}
+.results-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  max-width: 560px;
+  width: 100%;
+  overflow: hidden;
+  animation: fadeUp .4s ease;
+  box-shadow: 0 8px 32px rgba(0,0,0,.06);
+}
+.res-header {
+  padding: 1.75rem 2rem 1.5rem;
+  border-bottom: 1px solid var(--border);
+  background: var(--rust-bg);
+}
+.res-eyebrow {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--rust);
+  margin-bottom: .5rem;
+}
+.res-title {
+  font-family: var(--serif);
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: .25rem;
+}
+.res-subtitle { font-size: 13px; color: var(--ink3); }
+.res-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0;
+  border-bottom: 1px solid var(--border);
+}
+.res-stat {
+  padding: 1.25rem;
+  text-align: center;
+  border-right: 1px solid var(--border);
+}
+.res-stat:last-child { border-right: none; }
+.rs-val {
+  font-family: var(--mono);
+  font-size: 28px;
+  font-weight: 600;
+  margin-bottom: 3px;
+}
+.rs-lbl { font-size: 11px; color: var(--ink4); text-transform: uppercase; letter-spacing: .06em; }
+.res-breakdown { padding: 1.25rem 2rem; }
+.rb-title {
+  font-family: var(--serif);
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: .75rem;
+  color: var(--ink2);
+}
+.rb-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 12px;
+}
+.rb-item:last-child { border-bottom: none; }
+.rb-id { font-family: var(--mono); font-size: 10px; color: var(--ink4); min-width: 32px; }
+.rb-text { flex: 1; color: var(--ink2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rb-chip {
+  font-family: var(--mono);
+  font-size: 9.5px;
+  padding: 1px 7px;
+  border-radius: 8px;
+  border: 1px solid;
+  flex-shrink: 0;
+}
+.res-actions {
+  display: flex;
+  gap: 8px;
+  padding: 1.25rem 2rem 1.75rem;
+}
+
+/* ─────────────────────────────────────────────
+   SCROLLBARS & MISC
+───────────────────────────────────────────── */
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+
+.hidden { display: none !important; }
+
+/* responsive: collapse formula panel */
+@media (max-width: 820px) {
+  .formula-panel { display: none; }
+}
+@media (max-width: 480px) {
+  .q-body { padding: 1.25rem; }
+  .mode-cards { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- ════════════════════════════════════════
+     ① HOME SCREEN
+════════════════════════════════════════ -->
+<div class="screen active" id="home">
+  <div class="home-inner">
+    <div class="home-eyebrow">FINN 6216 · Spring 2026</div>
+    <h1 class="home-title">Quantitative <em>Risk</em><br>Management</h1>
+    <p class="home-sub">Exam-style preparation with the official formula sheet open beside every question. Each question shows exactly which formulas apply before you see the answer.</p>
+
+    <div class="home-stats">
+      <div class="hs-item"><span class="hs-val">22</span><span class="hs-lbl">Questions</span></div>
+      <div class="hs-item"><span class="hs-val" id="hs-done">0</span><span class="hs-lbl">Attempted</span></div>
+      <div class="hs-item"><span class="hs-val" id="hs-got">0</span><span class="hs-lbl">Got it</span></div>
+      <div class="hs-item"><span class="hs-val" id="hs-miss">0</span><span class="hs-lbl">Missed</span></div>
+    </div>
+
+    <div class="mode-cards">
+      <div class="mode-card selected" id="mc-all" onclick="setMode('all')">
+        <div class="mc-icon">📋</div>
+        <div class="mc-title">All questions</div>
+        <div class="mc-desc">Work through the full bank in order, section by section.</div>
+      </div>
+      <div class="mode-card" id="mc-rand" onclick="setMode('rand')">
+        <div class="mc-icon">🎲</div>
+        <div class="mc-title">Shuffle</div>
+        <div class="mc-desc">Random order — closest to real exam conditions.</div>
+      </div>
+      <div class="mode-card" id="mc-miss" onclick="setMode('miss')">
+        <div class="mc-icon">🔁</div>
+        <div class="mc-title">Review missed</div>
+        <div class="mc-desc">Only questions you marked missed or partial.</div>
+      </div>
+      <div class="mode-card" id="mc-hard" onclick="setMode('hard')">
+        <div class="mc-icon">🔥</div>
+        <div class="mc-title">Hard only</div>
+        <div class="mc-desc">Difficulty ≥ 6/10 — the make-or-break questions.</div>
+      </div>
+    </div>
+
+    <div class="filter-row" id="filter-chips">
+      <span class="fchip on" data-f="all" onclick="toggleFilter(this,'all')">All sections</span>
+      <span class="fchip" data-f="VaR"        onclick="toggleFilter(this,'VaR')">VaR</span>
+      <span class="fchip" data-f="Portfolio"  onclick="toggleFilter(this,'Portfolio')">Portfolio VaR</span>
+      <span class="fchip" data-f="Options"    onclick="toggleFilter(this,'Options')">Options</span>
+      <span class="fchip" data-f="Volatility" onclick="toggleFilter(this,'Volatility')">Volatility</span>
+      <span class="fchip" data-f="Factor"     onclick="toggleFilter(this,'Factor')">Factor Models</span>
+      <span class="fchip" data-f="Fixed"      onclick="toggleFilter(this,'Fixed')">Fixed Income</span>
+      <span class="fchip" data-f="Stats"      onclick="toggleFilter(this,'Stats')">Statistics</span>
+    </div>
+
+    <button class="btn-start" onclick="startSession()">Start Session →</button>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════
+     ② EXAM SCREEN
+════════════════════════════════════════ -->
+<div class="screen" id="exam">
+
+  <!-- ── Left: Question panel ── -->
+  <div class="question-panel">
+
+    <!-- topbar -->
+    <div class="q-topbar">
+      <div class="q-topbar-left">
+        <span class="q-course">FINN 6216</span>
+        <div class="q-sep"></div>
+        <span class="q-progress-label" id="progress-label">1 / 22</span>
+        <div class="progress-bar">
+          <div class="progress-fill" id="progress-fill" style="width:0%"></div>
+        </div>
+      </div>
+      <div class="q-topbar-right">
+        <div class="score-pills">
+          <span class="score-pill sp-got"  id="pill-got">0 ✓</span>
+          <span class="score-pill sp-part" id="pill-part">0 ~</span>
+          <span class="score-pill sp-miss" id="pill-miss">0 ✗</span>
+        </div>
+        <button class="tbar-btn" onclick="goHome()">← Home</button>
+      </div>
+    </div>
+
+    <!-- body -->
+    <div class="q-body" id="q-body">
+      <!-- rendered by JS -->
+    </div>
+
+    <!-- footer nav -->
+    <div class="q-footer">
+      <button class="nav-btn" id="btn-prev" onclick="navigate(-1)" disabled>← Prev</button>
+      <div class="q-idx-display" id="q-idx-display">Question 1 of 22</div>
+      <button class="nav-btn primary" id="btn-next" onclick="navigate(1)">Next →</button>
+    </div>
+
+  </div>
+
+  <!-- ── Right: Formula panel ── -->
+  <aside class="formula-panel">
+    <div class="fp-head">
+      <div class="fp-head-top">
+        <span class="fp-title">Official Formula Sheet</span>
+        <span class="fp-badge">OPEN BOOK</span>
+      </div>
+      <div class="fp-search" style="margin-top:7px">
+        <span style="color:var(--ink5);font-size:13px">⌕</span>
+        <input type="text" placeholder="Search formulas…" oninput="searchFormulas(this.value)" id="fp-search-input">
+      </div>
+    </div>
+    <div class="fp-body" id="fp-body">
+      <!-- rendered by JS -->
+    </div>
+  </aside>
+
+</div>
+
+<!-- ════════════════════════════════════════
+     ③ RESULTS SCREEN
+════════════════════════════════════════ -->
+<div class="screen" id="results">
+  <div class="results-card">
+    <div class="res-header">
+      <div class="res-eyebrow">Session complete</div>
+      <div class="res-title">FINN 6216 — Results</div>
+      <div class="res-subtitle" id="res-subtitle">You completed the session.</div>
+    </div>
+    <div class="res-stats">
+      <div class="res-stat">
+        <div class="rs-val" id="rs-got" style="color:var(--green)">0</div>
+        <div class="rs-lbl">Got it</div>
+      </div>
+      <div class="res-stat">
+        <div class="rs-val" id="rs-part" style="color:var(--gold)">0</div>
+        <div class="rs-lbl">Partial</div>
+      </div>
+      <div class="res-stat">
+        <div class="rs-val" id="rs-miss" style="color:var(--red)">0</div>
+        <div class="rs-lbl">Missed</div>
+      </div>
+    </div>
+    <div class="res-breakdown">
+      <div class="rb-title">Question breakdown</div>
+      <div id="rb-list"></div>
+    </div>
+    <div class="res-actions">
+      <button class="nav-btn" onclick="goHome()" style="flex:1">← Back to home</button>
+      <button class="nav-btn primary" onclick="reviewMissed()" style="flex:1">Review missed →</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ════════════════════════════════════════════════
+   FORMULA SHEET DATA  (exact content from PDF)
+════════════════════════════════════════════════ */
+const FORMULA_SECTIONS = [
+  {
+    id: 'var-es',
+    title: 'VaR and Expected Shortfall',
+    content: `P(Lh > VaRα,h) = 1 − α
+
+VaRα,h = V(zα·σh − μh)
+       ≈ zα·V·σh         (μh ≈ 0)
+
+ESα,h = E[Lh | Lh > VaRα,h]
+      = V[φ(zα)/(1−α)·σh − μh]`,
+    note: 'VaR = α-quantile of loss distribution. ES averages losses beyond VaR. z₀.₉₅=1.645, z₀.₉₉=2.326.'
+  },
+  {
+    id: 'sqrt-time',
+    title: 'Square-Root-of-Time Scaling',
+    content: `σh = σday · √h
+
+VaRα,h ≈ √h · VaRα,1`,
+    note: 'Exact when returns are i.i.d. normal with zero mean. Breaks with autocorrelation or GARCH.'
+  },
+  {
+    id: 'port-var',
+    title: 'Portfolio Variance-Covariance VaR',
+    content: `σ²p = w⊤Σw,   σp = √(w⊤Σw)
+
+Two-asset:
+  σ²p = σ²1 + σ²2 + 2ρ12·σ1·σ2
+  (σi = dollar volatilities)
+
+VaRα,h = zα·σp·√h
+
+Diversification benefit = Σ VaRi − VaRportfolio`,
+    note: 'Dollar vol: σ$i = Vi × σi%. At ρ=1: σp=σ1+σ2 (no diversification).'
+  },
+  {
+    id: 'delta-gamma',
+    title: 'Delta-Normal and Delta-Gamma',
+    content: `ΔV ≈ Δ·ΔS + ½·Γ·(ΔS)²
+
+Delta-normal (linear only):
+  ΔV ≈ Δ·ΔS
+  σV ≈ |Δ|·σS
+
+Portfolio (multi-factor):
+  ΔV ≈ ∇V⊤·ΔX
+  Var(ΔV) ≈ ∇V⊤·Σ·∇V`,
+    note: 'Δ=∂V/∂S, Γ=∂²V/∂S². Short-Γ positions: large ΔS in either direction → losses in tails → VaR increases.'
+  },
+  {
+    id: 'bsm',
+    title: 'Black-Scholes-Merton',
+    content: `c = S·N(d1) − K·e^{-rT}·N(d2)
+p = K·e^{-rT}·N(-d2) − S·N(-d1)
+
+d1 = [log(S/K) + (r+σ²/2)T] / (σ√T)
+d2 = d1 − σ√T
+
+With dividend yield δ:
+  replace S with S·e^{-δT}`,
+    note: 'Option price depends on σ, not μ. Risk-neutral measure (Girsanov) replaces μ with r.'
+  },
+  {
+    id: 'greeks',
+    title: 'Option Greeks (BSM)',
+    content: `ΔC = N(d1),    ΔP = N(d1) − 1
+ΓC = ΓP = N'(d1) / (S·σ·√T)
+ΘC = −S·N'(d1)·σ/(2√T) − r·K·e^{-rT}·N(d2)
+VegaC = VegaP = S·√T·N'(d1)`,
+    note: 'Γ ≥ 0 for long vanilla options. Delta hedge vs long call: short ΔC shares per option.'
+  },
+  {
+    id: 'ewma',
+    title: 'EWMA Volatility Model',
+    content: `σ²n = λ·σ²n-1 + (1−λ)·u²n-1
+
+(RiskMetrics default: λ=0.94 daily)`,
+    note: 'No long-run mean — martingale, no mean-reversion. E[σ²n]=σ²n-1 (unbiased). Persistence: shocks last forever.'
+  },
+  {
+    id: 'garch',
+    title: 'GARCH(1,1) Model',
+    content: `σ²t+1 = ω + α·u²t + β·σ²t
+
+Long-run variance:
+  VL = ω / (1 − α − β)   [if α+β < 1]
+
+h-step-ahead forecast:
+  V(h) = VL + (α+β)^h·(σ²t − VL)
+
+Persistence = α + β`,
+    note: 'α+β→1: slow reversion, flat term structure. α+β=1 (IGARCH): VL=∞, no reversion.'
+  },
+  {
+    id: 'apt',
+    title: 'K-Factor Model and APT',
+    content: `R = A + BF + ε
+
+E[Ri] = λ0 + Σk bik·λk
+
+αi = E[Ri]_market − (λ0 + Σk bik·λk)`,
+    note: 'λ0=risk-free rate, λk=factor risk premium. Idiosyncratic ε diversifies away in large portfolios.'
+  },
+  {
+    id: 'fixed',
+    title: 'Fixed-Income Price Sensitivities',
+    content: `P = Σ CFt/(1+yt)^t
+
+ΔP/P ≈ −Dmod·Δy + ½·Cx·(Δy)²
+ΔP   ≈ −Dmod·P·Δy
+
+Zero-coupon: Dmod ≈ T/(1+y)
+
+Dollar Duration = Dmod·P
+DV01 ≈ Dmod·P × 10⁻⁴
+σ$P  ≈ Dmod·P·σy
+VaRα,h ≈ zα·(Dmod·P·σy)·√h
+
+KR01k = Pshifted,k − P
+KRDk  = KR01k × 10,000 / P`,
+    note: 'Convexity Cx > 0: prices rise more than duration predicts when yields fall. Higher convexity = beneficial.'
+  },
+  {
+    id: 'stats',
+    title: 'Statistical Concepts',
+    content: `Var(X)  = E[(X − E[X])²]
+Cov(X,Y) = E[(X−E[X])(Y−E[Y])]
+ρXY = Cov(X,Y) / (σX·σY)
+Skew(X) = E[(X−μ)³/σ³]
+
+ρ=0 ≠ independence
+Exception: joint bivariate normal → ρ=0 ⟺ independent`,
+    note: 'Negative skewness = fat left tail = normal VaR understates risk. Equity returns are negatively skewed.'
+  },
+  {
+    id: 'normal',
+    title: 'Standard Normal CDF & PDF',
+    content: `N(x) = (1/√2π) ∫_{-∞}^{x} e^{-y²/2} dy
+
+N'(x) = φ(x) = (1/√2π) e^{-x²/2}
+
+Key values:
+  z0.90=1.282  z0.95=1.645
+  z0.975=1.960 z0.99=2.326
+  φ(1.645)=0.1031  φ(2.326)=0.0267
+
+ES multiplier (normal):
+  ESα/σ = φ(zα)/(1−α)
+  α=95%: 2.063   α=99%: 2.670`,
+    note: 'Annual → daily: σday = σann/√252. ES is always > VaR.'
+  }
+];
+
+/* ════════════════════════════════════════════════
+   QUESTION BANK
+════════════════════════════════════════════════ */
+const QB = [
+{
+  id:'1.1', sec:'VaR', cat:'VaR Fundamentals', diff:2,
+  formulaIds:['var-es'],
+  hint:{
+    formulas:`P(Lh > VaRα,h) = 1 − α
+
+ESα,h = E[Lh | Lh > VaRα,h]`,
+    note:'VaR is a quantile — locate it on the loss CDF. ES averages everything in the tail beyond that cut-off.'
+  },
+  q:'What does Value at Risk (VaR) measure? Define the α-level, h-day VaR precisely, and explain what it does NOT tell us about the loss distribution.',
+  a:`<span class="key">Definition:</span> VaR is the loss threshold ℓ such that P(L<sub>h</sub> &gt; ℓ) = 1−α. Equivalently it is the α-quantile of the loss distribution.
+<span class="formula-line">VaRα,h = V(zα·σh − μh)  ≈  zα·V·σh   (zero-mean approx)</span>
+<span class="key">What VaR does NOT tell us:</span> The magnitude of losses beyond the threshold. Two portfolios can share the same VaR while one has a tail loss of $13k and the other $1.3M — VaR is completely silent on this distinction.<br><br>
+This motivates <strong>Expected Shortfall</strong>:
+<span class="formula-line">ESα = E[L | L > VaR]   — always > VaR</span>
+<div class="warn">ES is subadditive; VaR is not (in general). This is the main reason regulators prefer ES.</div>`
+},
+{
+  id:'1.2', sec:'VaR', cat:'VaR Computation', diff:3,
+  formulaIds:['var-es','sqrt-time'],
+  hint:{
+    formulas:`VaRα,h = zα · V · σday · √h   (μ≈0)
+z0.99 = 2.326
+σh = σday · √h`,
+    note:'Two-step: compute σ for the horizon (×√h), then multiply by z and V. The √-time rule is exact here because returns are i.i.d. normal with zero mean.'
+  },
+  q:'A portfolio has market value V = $300,000, daily vol σ = 1.4%, zero mean, normally distributed. (a) Compute the 1-day 99% VaR. (b) Compute the 10-day 99% VaR using square-root-of-time scaling.',
+  a:`<span class="formula-line">VaR(α,h) = zα × V × σday × √h,    z0.99 = 2.326</span>
+<span class="key">(a) 1-day 99% VaR:</span>
+<span class="formula-line">2.326 × 300,000 × 0.014 = <strong>$9,772</strong></span>
+<span class="key">(b) 10-day 99% VaR:</span>
+<span class="formula-line">σ10 = 0.014 × √10 ≈ 0.04427
+VaR = 2.326 × 300,000 × 0.04427 ≈ <strong>$30,895</strong></span>
+<div class="note">√-time rule is exact here because returns are stated i.i.d. normal with zero mean.</div>`
+},
+{
+  id:'1.3', sec:'VaR', cat:'Bond VaR', diff:4,
+  formulaIds:['fixed','var-es','sqrt-time'],
+  hint:{
+    formulas:`σ$P  ≈ Dmod·P·σy         (dollar vol)
+VaRα,h = zα·(Dmod·P·σy)·√h
+Zero-coupon: Dmod ≈ T/(1+y)
+PV = CF/(1+y)^T`,
+    note:'Step 1: PV the cash flow. Step 2: compute dollar yield vol = PV × σy. Step 3: scale to 10 days.'
+  },
+  q:'A fixed-income position consists of a single $5,000 cash flow receivable in 4 years. The 4-year continuously compounded rate is 5% p.a. Daily yield volatility of the 4-year zero rate is 0.4%. Compute the 10-day 99% VaR using the variance–covariance method.',
+  a:`<span class="key">Step 1 — Present value:</span>
+<span class="formula-line">PV = 5,000 / 1.05⁴ ≈ $4,114</span>
+<span class="key">Step 2 — Daily dollar volatility (simplified: σ$ = PV × σy):</span>
+<span class="formula-line">σ$day = 4,114 × 0.004 = $16.46</span>
+<span class="key">Step 3 — 10-day 99% VaR:</span>
+<span class="formula-line">VaR = 2.326 × 16.46 × √10 ≈ <strong>$121</strong></span>
+<div class="note">More precise treatment uses Dmod = T/(1+y) = 4/1.05 ≈ 3.81, giving a slightly smaller figure. The simplified form is accepted at this precision level.</div>`
+},
+{
+  id:'1.4', sec:'VaR', cat:'Duration VaR', diff:3,
+  formulaIds:['fixed'],
+  hint:{
+    formulas:`σ$P = Dmod · P · σy
+VaRα,1 = zα · σ$P      (1-day)`,
+    note:'Direct application of dollar duration. Dollar vol = modified duration × price × yield vol.'
+  },
+  q:'A fixed-income portfolio: market value P = $10,000,000, modified duration D = 5, daily yield volatility σy = 0.12%. (a) Compute the daily dollar volatility. (b) Compute the 1-day 99% VaR.',
+  a:`<span class="key">(a) Daily dollar volatility:</span>
+<span class="formula-line">σ$day = D × P × σy = 5 × 10,000,000 × 0.0012 = <strong>$60,000</strong></span>
+<span class="key">(b) 1-day 99% VaR:</span>
+<span class="formula-line">VaR = 2.326 × 60,000 ≈ <strong>$139,560</strong></span>`
+},
+{
+  id:'1.5', sec:'VaR', cat:'Non-Normal VaR', diff:7,
+  formulaIds:['var-es','normal'],
+  hint:{
+    formulas:`VaR: solve F(r*) = 1 − α  for r*
+  → VaR = |r*| × V
+
+ES = −(1/P(tail)) × ∫ r·f(r) dr
+     [integral over the tail region]
+
+Normal approx (for part f):
+  VaR_N = (−μ + z_{1-α}·σ)·V
+  ES_N  = (−μ + φ(z)/(1−α)·σ)·V`,
+    note:'On [−4,0]: F(r) = (r+4)²/20. Set equal to 0.05, solve for r*. The key insight: normal understates both because of negative skewness.'
+  },
+  q:'Daily returns follow a tent density: f(r) = (r+4)/10 on [−4,0] and 2(1−r)/5 on (0,1]. Portfolio value V = $1M. (a) Verify valid pdf. (b) Compute E[r]. (c) Write the CDF on [−4,0]. (d) Find the 95% VaR. (e) Compute the 95% ES by direct integration. (f) Normal approximation: does it over- or under-state VaR?',
+  a:`<span class="key">(a) Valid pdf:</span> ∫₋₄⁰(r+4)/10 dr = 4/5, ∫₀¹2(1−r)/5 dr = 1/5. Total = 1 ✓<br>
+<span class="key">(b) E[r] = −1% per day</span> (long left tail to −4%, right only to +1% → negatively skewed)<br>
+<span class="key">(c) CDF on [−4,0]:</span>
+<span class="formula-line">F(r) = (r+4)²/20</span>
+<span class="key">(d) 95% VaR — solve F(r*) = 0.05:</span>
+<span class="formula-line">(r*+4)²/20 = 0.05  →  r* = −3%
+VaR₉₅% = 0.03 × $1,000,000 = <strong>$30,000</strong></span>
+<span class="key">(e) 95% ES:</span>
+<span class="formula-line">E[r | r ≤ −3%] = −10/3% ≈ −3.333%
+ES₉₅% = <strong>$33,333</strong></span>
+<span class="key">(f) Normal approx:</span> Var(r) = 7/6, σ ≈ 1.08%.
+<span class="formula-line">VaRₙ ≈ $27,770   (true: $30,000)
+ESₙ  ≈ $32,280   (true: $33,333)</span>
+<div class="warn">Normal UNDERSTATES both VaR and ES. Negative skewness means the left tail stretches to −4% — much farther than a matched-moment normal. Normal distribution assigns too little probability to deep losses.</div>`
+},
+{
+  id:'2.1', sec:'Portfolio', cat:'Portfolio VaR', diff:5,
+  formulaIds:['port-var','sqrt-time'],
+  hint:{
+    formulas:`σ²p = σ²1 + σ²2 + 2ρ·σ1·σ2
+(σi = dollar vols = Vi × σi%)
+VaRα,h = zα · σp · √h
+
+At ρ=1:  σp = σ1 + σ2 (maximum)
+Div. benefit = VaR(ρ=1) − VaR(actual)`,
+    note:'Compute dollar vols first: σ$A = 150k×0.013 = $1,950; σ$B = 90k×0.009 = $810. Then variance formula, then scale.'
+  },
+  q:'Portfolio: $150,000 in Asset A (σA=1.3%), $90,000 in Asset B (σB=0.9%), ρ=0.35. (a) 1-day dollar standard deviation. (b) 5-day 99% VaR. (c) 5-day VaR at ρ=1 and dollar/% diversification benefit. (d) Interpret the VaR. (e) What extra information does ES provide?',
+  a:`<span class="key">(a) Dollar vols:</span> σ$A = $1,950, σ$B = $810
+<span class="formula-line">σ²p = 1,950² + 810² + 2(0.35)(1,950)(810) = 5,562,450
+σp = <strong>$2,358.7</strong></span>
+<span class="key">(b) 5-day 99% VaR:</span>
+<span class="formula-line">VaR = 2.326 × 2,358.7 × √5 ≈ <strong>$12,269</strong></span>
+<span class="key">(c) At ρ=1:</span> σp = $2,760 → VaR = $14,355
+<span class="formula-line">Diversification benefit: $14,355 − $12,269 = <strong>$2,086  (14.5%)</strong></span>
+<span class="key">(d) Interpretation:</span> 1% probability of losing more than $12,269 over the next 5 trading days. Says nothing about how large losses might be <em>beyond</em> $12,269.<br>
+<span class="key">(e) ES</span> = E[L|L>VaR] ≈ $14,155 under normality — gives the expected severity of losses conditional on exceeding VaR, which VaR completely suppresses.`
+},
+{
+  id:'2.2', sec:'Portfolio', cat:'Subadditivity', diff:6,
+  formulaIds:['var-es'],
+  hint:{
+    formulas:`VaR definition: P(L > VaR) = 1 − α
+
+Single bond:
+  P(loss > 0) = 4%  <  5%  →  95th pctile is the gain scenario
+
+Portfolio:
+  P(≥1 default) = 1 − 0.96² = 7.84% > 5%  → VaR jumps!
+
+Subadditivity: VaR(A+B) ≤ VaR(A)+VaR(B) ?`,
+    note:'The 4% individual default probability hides inside the 5% tail. Combined 7.84% does not — this is the VaR failure.'
+  },
+  q:'Two zero-coupon bonds, $100 each. Default probability = 4% each; if default value → $0; if no default value → $106. (a) 95% VaR of a single bond. (b) 95% VaR of the two-bond portfolio. (c) Does diversification reduce VaR at 95%? (d) What does this illustrate about subadditivity of VaR?',
+  a:`<span class="key">(a) Single bond:</span> P(L > 0) = 4% &lt; 5%. The 95th percentile is the no-default scenario.
+<span class="formula-line">VaR_single = <strong>−$6</strong>  (the bond gains $6)</span>
+<span class="key">(b) Portfolio loss distribution:</span>
+<span class="formula-line">No defaults (prob 0.9216):  L = −$12  (both gain)
+1 default  (prob 0.0768):  L = $94
+Both default (prob 0.0016): L = $200
+
+P(L > 0) = 7.84% > 5%  →  VaR = <strong>$94</strong></span>
+<span class="key">(c)</span> No — diversification INCREASES VaR. Each 4% default hides in the 5% tail individually; combined 7.84% probability pulls the one-default loss into the confidence region.<br>
+<span class="key">(d) Subadditivity violation:</span>
+<span class="formula-line">VaR(A+B) = $94  >  VaR(A)+VaR(B) = −$6+(−$6) = −$12</span>
+<div class="warn">VaR is NOT subadditive for discrete/non-normal distributions. This is a fundamental deficiency. ES is always subadditive (coherent risk measure) — the primary reason regulators have moved to ES.</div>`
+},
+{
+  id:'3.1', sec:'Options', cat:'Delta vs Delta-Gamma', diff:4,
+  formulaIds:['delta-gamma'],
+  hint:{
+    formulas:`ΔV ≈ Δ·ΔS + ½·Γ·(ΔS)²
+
+Delta-normal (linear):  ΔV ≈ Δ·ΔS,  σV ≈ |Δ|·σS
+Delta-gamma (quadratic): full expansion`,
+    note:'For short-gamma (Γ<0): both up and down large moves produce losses ∝(ΔS)². The ½Γ(ΔS)² term adds a non-central chi-squared component to the P&L distribution.'
+  },
+  q:'Explain the difference between the delta-normal (linear) model and the delta-gamma (quadratic) model for computing option portfolio VaR. Why does adding gamma typically increase the estimated VaR for short-gamma positions?',
+  a:`<span class="key">Delta-normal:</span> Keeps only Δ·ΔS. Treats P&L as linear in ΔS → if ΔS~N then ΔV~N → VaR is straightforward.<br>
+<span class="key">Delta-gamma:</span> Adds the ½Γ(ΔS)² term. This breaks normality of ΔV (adds a non-central chi-squared component) and is more accurate for large moves or near-ATM options.
+<span class="formula-line">ΔV ≈ Δ·ΔS + ½·Γ·(ΔS)²</span>
+<span class="key">Why gamma increases VaR (short-gamma positions, Γ&lt;0):</span><br>
+• Large ΔS in either direction → loss ∝ (ΔS)² — losses occur exactly in the tails<br>
+• Variance of ΔV is larger → heavier tails → larger VaR<br>
+• Delta-normal underestimates tail risk precisely where VaR is measured
+<div class="note">Long-gamma (Γ>0) positions benefit from convexity; the curvature term helps performance for large moves, though the increased dispersion can still widen the distribution.</div>`
+},
+{
+  id:'3.2', sec:'Options', cat:'Greeks', diff:3,
+  formulaIds:['delta-gamma','greeks'],
+  hint:{
+    formulas:`Δ = ∂V/∂S    Γ = ∂²V/∂S²
+ΔC = N(d1) ∈ (0,1)
+ΔP = N(d1)−1 ∈ (−1,0)
+Γ = N'(d1) / (S·σ·√T) ≥ 0`,
+    note:'Gamma is largest at-the-money and near expiration — exactly when the delta approximation fails most severely.'
+  },
+  q:'(a) Define delta (Δ) and gamma (Γ) for an option and interpret each as a risk exposure. (b) Why is the delta approximation sometimes insufficient for computing VaR of an options portfolio? (c) How does including gamma improve the estimate?',
+  a:`<span class="key">(a) Definitions:</span>
+<span class="formula-line">Δ = ∂V/∂S  — first-order sensitivity to underlying price
+Γ = ∂²V/∂S² — rate of change of Δ (curvature of V–S curve)
+
+Call: 0 < Δ < 1    Put: −1 < Δ < 0
+Γ ≥ 0 for all long vanilla options (always positive curvature)</span>
+<span class="key">(b) Delta approximation is insufficient when:</span><br>
+• Underlying price moves significantly (large |ΔS|)<br>
+• Option is near its strike (Γ is largest there)<br>
+• Option is near expiration (Γ spikes)<br>
+In all these cases the curvature term ½Γ(ΔS)² is material and ignoring it can substantially underestimate downside risk.<br>
+<span class="key">(c)</span> Adding ½Γ(ΔS)² captures the convexity of the option payoff, providing a more accurate — and generally more conservative — VaR estimate, especially in the tails that matter for risk measurement.`
+},
+{
+  id:'3.3', sec:'Options', cat:'Delta-Gamma P&L', diff:4,
+  formulaIds:['delta-gamma'],
+  hint:{
+    formulas:`ΔV ≈ Δ·ΔS + ½·Γ·(ΔS)²
+
+ΔS = +$2 here. Compute delta effect and gamma effect separately.`,
+    note:'This is a direct plug-in. The gamma correction is small for this move but non-negligible — it shows the convexity benefit of this long-gamma position.'
+  },
+  q:'An option position has: S = $50, Δ = 0.5, Γ = 0.02, σ = 20%. Estimate the change in option value if the stock price rises by $2 using the delta-gamma approximation.',
+  a:`<span class="formula-line">ΔV ≈ Δ·ΔS + ½·Γ·(ΔS)²
+
+Delta effect:  0.5 × 2         = $1.00
+Gamma effect:  ½ × 0.02 × 2²  = $0.04
+────────────────────────────────
+ΔV ≈ <strong>$1.04</strong></span>
+The delta-only approximation gives $1.00. The gamma correction adds $0.04, reflecting the convexity gain: this long-gamma position rises <em>faster</em> than linearly when the stock moves up.`
+},
+{
+  id:'3.4', sec:'Options', cat:'BSM Risk-Neutral', diff:5,
+  formulaIds:['bsm'],
+  hint:{
+    formulas:`Physical measure:     dS = μS dt + σS dW
+Risk-neutral Q (Girsanov): dS = rS dt + σS dW^Q
+
+C = e^{-rT} E^Q[max(ST−K, 0)]
+  = S·N(d1) − K·e^{-rT}·N(d2)
+
+d1, d2 contain σ — but NOT μ`,
+    note:'Girsanov replaces μ with r. Delta-hedging immunizes against the drift. Only σ (size of fluctuations) stays relevant.'
+  },
+  q:'In the Black-Scholes framework, the option price depends on the underlying volatility σ but NOT on the expected return μ of the stock. Explain why, using the risk-neutral pricing argument.',
+  a:`<span class="key">Physical measure:</span> dS = μS dt + σS dW. The drift μ reflects investor expectations.<br><br>
+<span class="key">Risk-neutral measure Q</span> (via Girsanov's theorem): we change measure so all traded assets grow at r.
+<span class="formula-line">dS = r·S dt + σ·S dW^Q
+
+C = e^{-rT} E^Q[max(ST − K, 0)]
+  = S·N(d1) − K·e^{-rT}·N(d2)</span>
+<span class="key">Why μ disappears:</span> A delta-hedged portfolio is locally risk-free and must earn exactly r under no-arbitrage. The drift (trend) is perfectly hedged away. What remains is the <em>size of fluctuations</em> — captured entirely by σ, which appears identically in both measures.
+<div class="note">Intuition: Two stocks with the same σ but different μ have identical option prices because the delta hedge eliminates exposure to the trend in either case.</div>`
+},
+{
+  id:'3.5', sec:'Options', cat:'Implied Volatility', diff:3,
+  formulaIds:['bsm','greeks'],
+  hint:{
+    formulas:`σ̂: BS(S, K, T, r, σ̂) = C_market
+
+Newton-Raphson inversion:
+  σ̂_{n+1} = σ̂_n − [BS(σ̂_n) − Cmkt] / Vega(σ̂_n)
+  Vega = S·√T·N'(d1)`,
+    note:'If BSM were correct, σ̂ would be constant across all K and T. The volatility surface is direct empirical evidence against constant-σ assumption.'
+  },
+  q:'(a) Define implied volatility. (b) Why does implied volatility vary across strikes (smile/skew) and maturities (term structure)? What does this imply about the Black-Scholes model? (c) Which volatility should a trader use in practice?',
+  a:`<span class="key">(a)</span> Implied vol σ̂ is the value of σ that makes the BSM model price equal the observed market price: BS(σ̂) = C_market. It is inferred by numerically inverting the BSM formula.<br>
+<span class="key">(b) Why the smile/skew exists:</span><br>
+• Returns are NOT lognormal — they exhibit <strong>negative skewness and excess kurtosis</strong> (fat tails), so OTM puts are more expensive than BSM predicts → downward skew<br>
+• Volatility is not constant over time (stochastic vol, GARCH effects) → term structure<br>
+• Jump risk, crash fear, and supply/demand distort the surface further
+<div class="warn">The volatility surface σ̂(K,T) is a direct empirical refutation of BSM's constant-σ assumption.</div>
+<span class="key">(c)</span> Practitioners use <strong>market implied volatility</strong> — it reflects current supply, demand, and expectations. Using a historical or constant σ would misprice options and generate poorly calibrated hedges.`
+},
+{
+  id:'4.1', sec:'Volatility', cat:'EWMA Proof', diff:5,
+  formulaIds:['ewma'],
+  hint:{
+    formulas:`σ²n = λ·σ²n-1 + (1−λ)·u²n-1
+
+Take E[·] of both sides:
+  E[σ²n] = λ·E[σ²n-1] + (1−λ)·E[u²n-1]
+
+Use: E[u²n-1 | Fn-2] = σ²n-1  (by definition)
+     σ²n-1 is Fn-2-measurable`,
+    note:'The proof is one line once you apply conditional expectations. Conclude: EWMA variance is a martingale → no mean-reversion.'
+  },
+  q:'The EWMA variance model is σ²n = λσ²n-1 + (1−λ)u²n-1, where E[u²n-1] = σ²n-1 (conditional on Fn-2). Show that E[σ²n] = σ²n-1. What does this imply about mean-reversion in EWMA?',
+  a:`<span class="formula-line">E[σ²n] = E[λ·σ²n-1 + (1−λ)·u²n-1]
+       = λ·E[σ²n-1] + (1−λ)·E[u²n-1]
+       = λ·σ²n-1   + (1−λ)·σ²n-1
+       = (λ + 1 − λ)·σ²n-1
+       = σ²n-1  ✓</span>
+Key: (i) σ²n-1 is Fn-2-measurable so E[σ²n-1] = σ²n-1; (ii) E[u²n-1|Fn-2] = σ²n-1 by the definition of the conditional variance process.<br><br>
+<span class="key">Implication:</span> The EWMA variance process is a <em>martingale</em> — it has <strong>no mean-reversion</strong>. There is no long-run level to revert to (unlike GARCH). A volatility shock today affects forecasts forever.
+<div class="warn">Compare to GARCH: the EWMA is a special case of IGARCH (α+β=1) where the unconditional variance is undefined (infinite).</div>`
+},
+{
+  id:'4.2', sec:'Volatility', cat:'GARCH Forecasting', diff:6,
+  formulaIds:['garch'],
+  hint:{
+    formulas:`σ²t+1 = ω + α·u²t + β·σ²t
+
+VL = ω / (1 − α − β)
+
+V(h) = VL + (α+β)^h · (σ²t − VL)`,
+    note:'With σt = VL already, deviation = 0 so V(h) = VL for all h. Watch the interpretation for part (d): persistence near 1 → shocks decay extremely slowly.'
+  },
+  q:'GARCH(1,1): ω=0.000002, α=0.10, β=0.88. Current σt=1% daily, ut=1.5%. (a) Long-run variance VL. (b) Next-day forecast σ²t+1 and σt+1. (c) 5-day-ahead expected variance V(5). (d) What happens economically when α+β ≈ 1?',
+  a:`<span class="key">(a) Long-run variance:</span>
+<span class="formula-line">VL = 0.000002 / (1 − 0.10 − 0.88) = 0.000002 / 0.02 = <strong>0.0001</strong>
+σ_LR = 1.0%  (current vol already equals long-run level)</span>
+<span class="key">(b) Next-day forecast:</span>
+<span class="formula-line">σ²t+1 = 0.000002 + 0.10×(0.015)² + 0.88×(0.01)²
+       = 0.000002 + 0.0000225 + 0.000088 = <strong>0.0001125</strong>
+σt+1 ≈ <strong>1.061%</strong>  (shock 1.5% > σt → next-day vol elevated)</span>
+<span class="key">(c) V(5):</span>
+<span class="formula-line">α+β = 0.98,   σ²t − VL = 0  (already at long-run)
+V(5) = 0.0001 + (0.98)⁵ × 0 = <strong>0.0001 = VL</strong></span>
+<span class="key">(d) α+β ≈ 1 — economic interpretation:</span><br>
+• High persistence: shocks decay at rate (α+β)ʰ ≈ 1 → die out very slowly<br>
+• Flat term structure: near-term and long-term vol forecasts almost identical<br>
+• Long memory: a market shock today continues influencing forecasts weeks ahead<br>
+• Limiting case IGARCH (α+β=1): VL = ∞, no mean-reversion at all`
+},
+{
+  id:'5.1', sec:'Factor', cat:'APT Pricing', diff:4,
+  formulaIds:['apt'],
+  hint:{
+    formulas:`R = A + BF + ε
+
+APT: E[Ri] = λ0 + Σk bik·λk
+
+Conditions:
+  1. Var(F) invertible (factors independent)
+  2. E[ε]=0, Cov(F,ε)=0  (orthogonality)`,
+    note:'The APT adds no-arbitrage to the factor model. Assets earn a premium only for their exposure to priced factors — not for idiosyncratic risk.'
+  },
+  q:'Consider the K-factor model R = A + BF + ε. (a) State the two conditions required for a valid K-factor model. (b) What additional condition makes it an APT model? Write the expected-return relation.',
+  a:`<span class="key">(a) Two conditions:</span><br>
+1. <strong>Factor non-degeneracy:</strong> Var(F) is invertible (K factors are linearly independent)<br>
+2. <strong>Idiosyncratic orthogonality:</strong> E[ε]=0 and Cov(F,ε)=0<br><br>
+<span class="key">(b) APT adds:</span> Absence of arbitrage in a large, well-diversified economy. Expected return:
+<span class="formula-line">E[Ri] = λ0 + Σk bik·λk
+
+λ0 = zero-beta (risk-free) rate
+λk = factor k risk premium</span>
+Assets with higher loadings on priced factors earn higher expected returns. Idiosyncratic risk diversifies away in large portfolios and earns no premium.`
+},
+{
+  id:'5.2', sec:'Factor', cat:'APT Alpha', diff:4,
+  formulaIds:['apt'],
+  hint:{
+    formulas:`E[Ri]_APT = λ0 + b1·λ1 + b2·λ2
+
+αi = E[Ri]_market − E[Ri]_APT
+
+α > 0 → undervalued (earns more than risk justifies)`,
+    note:'Direct plug-in. Alpha is the gap between actual market expected return and APT-implied expected return.'
+  },
+  q:'Two-factor APT: λ₀=1.5%, λ₁=5%, λ₂=3%. Asset A has bA1=0.8, bA2=1.1. The market expects 9% return. Compute alpha and interpret.',
+  a:`<span class="formula-line">E[RA]_APT = 1.5% + 0.8×5% + 1.1×3%
+           = 1.5% + 4.0% + 3.3% = <strong>8.8%</strong>
+
+α_A = 9.0% − 8.8% = <strong>+0.2%</strong></span>
+<span class="key">Interpretation:</span> Asset A earns 0.2% more than its factor exposures justify.
+<div class="note">Positive α → Asset A is <strong>undervalued</strong>. In an efficient market, arbitrage pushes the price up (return down) until α = 0. Negative α → overvalued.</div>`
+},
+{
+  id:'5.3', sec:'Factor', cat:'Idiosyncratic Risk', diff:2,
+  formulaIds:['apt'],
+  hint:{
+    formulas:`Var(Ri) = b⊤i·Var(F)·bi  +  Var(εi)
+             [systematic]   [idiosyncratic]
+
+Law of Large Numbers in large portfolio:
+  εi terms cancel → only factor risk remains`,
+    note:'APT prices only factor risk because rational investors hold diversified portfolios and bear no idiosyncratic risk.'
+  },
+  q:'What is idiosyncratic risk in a factor model? Can it be eliminated through diversification? How does this relate to APT pricing?',
+  a:`In R = A+BF+ε, idiosyncratic risk is captured by εᵢ — the component of asset return not explained by common factors.
+<span class="formula-line">Var(Ri) = b⊤i·Var(F)·bi  +  Var(εi)
+           systematic        idiosyncratic</span>
+<span class="key">Yes — idiosyncratic risk is diversifiable.</span> In a large well-diversified portfolio, the εᵢ components cancel by the law of large numbers, leaving only systematic factor risk.<br><br>
+<span class="key">APT implication:</span> Rational investors hold diversified portfolios and bear no idiosyncratic risk. Therefore the APT prices only systematic (factor) risk. Assets earn a premium only for their bᵢ factor exposures, not for εᵢ.`
+},
+{
+  id:'6.1', sec:'Fixed', cat:'Convexity', diff:2,
+  formulaIds:['fixed'],
+  hint:{
+    formulas:`ΔP/P ≈ −Dmod·Δy + ½·Cx·(Δy)²
+
+Cx = (1/P)·d²P/dy²  > 0 for standard bonds`,
+    note:'Convexity is the second-order correction to duration. Because Cx > 0, the price-yield curve bows away from the tangent line — bonds rise more than duration predicts when yields fall.'
+  },
+  q:'What does convexity measure for a fixed-income instrument? How does it affect the price-yield relationship, and why is higher convexity generally beneficial?',
+  a:`<span class="formula-line">ΔP/P ≈ −Dmod·Δy + ½·Cx·(Δy)²
+
+Cx = (1/P)·d²P/dy²  — curvature of the price-yield curve</span>
+<span class="key">What convexity does (Cx > 0 for standard bonds):</span><br>
+• When yields fall: price rises <em>more</em> than duration alone predicts<br>
+• When yields rise: price falls <em>less</em> than duration alone predicts
+<div class="note">Higher convexity is always beneficial, all else equal — the bond outperforms a lower-convexity bond in both rising and falling rate environments. Bonds with higher convexity trade at a premium.</div>`
+},
+{
+  id:'6.2', sec:'Fixed', cat:'Key-Rate Duration', diff:5,
+  formulaIds:['fixed'],
+  hint:{
+    formulas:`KR01k = Pshifted,k − P
+
+KRDk = KR01k × 10,000 / P`,
+    note:'KR01 is the dollar sensitivity. Dividing by P×10,000 converts to a duration-like number. For a zero-coupon bond, all cash flow is at maturity — sensitivity is entirely at that key rate.'
+  },
+  q:'Zero-coupon bond, maturity 10yr, price $61.39. After 1bp shifts: 2yr rate → $61.38; 5yr rate → $61.34; 10yr rate → $61.29. (a) KR01 for each maturity. (b) Key-Rate Duration. (c) Why is the bond most sensitive to the 10yr rate?',
+  a:`<span class="key">(a) KR01 (price change per 1bp shift):</span>
+<span class="formula-line">KR01₂  = 61.38 − 61.39 = −$0.01
+KR01₅  = 61.34 − 61.39 = −$0.05
+KR01₁₀ = 61.29 − 61.39 = −$0.10</span>
+<span class="key">(b) Key-Rate Duration = KR01 × 10,000 / P:</span>
+<span class="formula-line">KRD₂  = (−0.01 × 10,000) / 61.39 ≈ −1.63
+KRD₅  = (−0.05 × 10,000) / 61.39 ≈ −8.14
+KRD₁₀ = (−0.10 × 10,000) / 61.39 ≈ −16.29</span>
+<span class="key">(c)</span> A zero-coupon bond pays its <em>entire</em> cash flow at maturity (year 10). Its present value depends exclusively on the 10yr discount rate. Shifts in the 2yr or 5yr key rates affect only the interpolated portion used to discount the 10yr payment — a second-order effect. Hence |KRD₁₀| ≫ |KRD₅| ≫ |KRD₂|.`
+},
+{
+  id:'7.1', sec:'Stats', cat:'Skewness', diff:2,
+  formulaIds:['stats'],
+  hint:{
+    formulas:`Skew(X) = E[(X−μ)³/σ³]
+
+Normal distribution: Skew = 0 (symmetric)
+Negative skew → fat LEFT tail`,
+    note:'Negative skewness means the tail on the loss side extends further than a normal would predict — normal VaR will understate the true risk.'
+  },
+  q:'Define skewness in the context of financial return distributions. What does negative skewness imply for risk management? Why do equity returns typically exhibit negative skewness?',
+  a:`<span class="formula-line">Skewness = E[(X−μ)³/σ³]  — asymmetry of distribution about mean</span>
+A symmetric distribution (normal) has skewness = 0. <strong>Negative skewness</strong> (left skew) means the left tail is fatter — large negative returns are more probable than equally large positive returns.<br><br>
+<span class="key">Risk management implications:</span><br>
+• Delta-normal VaR (normal assumption) underestimates both probability AND magnitude of large losses<br>
+• Capital reserves based on normality are systematically too low<br>
+• ES is more severely understated than VaR under negative skewness<br><br>
+<span class="key">Why equities are negatively skewed:</span> Markets crash quickly but rally gradually. Leverage, margin calls, and investor panic amplify and concentrate downside moves, while positive returns accumulate slowly over time.`
+},
+{
+  id:'7.2', sec:'Stats', cat:'Correlation vs Independence', diff:4,
+  formulaIds:['stats'],
+  hint:{
+    formulas:`ρXY = Cov(X,Y) / (σX·σY)
+
+ρ=0 means no LINEAR dependence only.
+
+Exception: jointly bivariate normal
+  ρ=0  ⟺  X,Y independent`,
+    note:'Construct the classic counterexample: X~N(0,1), Y=X². The odd-moment argument makes Cov=0 despite perfect functional dependence.'
+  },
+  q:'Does zero correlation between two random variables imply statistical independence? Justify your answer and state the one important case in which the implication does hold.',
+  a:`<span class="key">In general: No.</span> Correlation measures only <em>linear</em> dependence. ρ=0 means Cov(X,Y)=0 but nonlinear dependence can still exist.<br><br>
+<span class="key">Counterexample:</span>
+<span class="formula-line">X ~ N(0,1),  Y = X²
+Cov(X, X²) = E[X³] − E[X]·E[X²] = 0   (odd moment of symmetric distribution)
+→ ρ = 0, yet Y is a deterministic function of X (perfect dependence)</span>
+<span class="key">The exception — joint normality:</span> If (X,Y) are jointly bivariate normal, then ρ=0 ⟺ X and Y are independent. The bivariate normal density factors into a product of marginals if and only if the covariance term vanishes.
+<div class="warn">Practical implication: correlation matrices miss nonlinear (especially tail) dependence. Copulas, extreme-value theory, and scenario analysis are used to capture what correlation cannot.</div>`
+},
+{
+  id:'7.3', sec:'Stats', cat:"Stein's Lemma", diff:7,
+  formulaIds:['stats','normal'],
+  hint:{
+    formulas:`Stein's Lemma: (X,Y) jointly normal, h differentiable:
+  Cov(X, h(Y)) = E[h'(Y)] · Cov(X,Y)
+
+For h(Y) = (Y−K)⁺:
+  h'(Y) = 1_{Y>K}
+  E[1_{Y>K}] = P(Y>K) = 1 − N(K/σY)
+  [since Y ~ N(0, σ²Y)]`,
+    note:"Apply the lemma directly. The result tells you how much the option co-moves with X — at K=0 it's exactly half the linear covariance; it falls to zero as K→∞."
+  },
+  q:"Let (X,Y) be jointly normal with E[X]=E[Y]=0, Var(Y)=σ²Y, Cov(X,Y)=ρσXσY. Define h(Y)=(Y−K)⁺=max(Y−K,0). Using Stein's Lemma, compute Cov(X,(Y−K)⁺) and interpret the result.",
+  a:`<span class="key">Stein's Lemma:</span> For jointly normal (X,Y) and differentiable h:
+<span class="formula-line">Cov(X, h(Y)) = E[h'(Y)] · Cov(X,Y)</span>
+<span class="key">Apply with h(Y) = (Y−K)⁺:</span>
+<span class="formula-line">h'(Y) = 1_{Y>K}   (indicator function)
+E[h'(Y)] = P(Y > K)
+
+Since Y ~ N(0, σ²Y):
+  P(Y > K) = 1 − N(K/σY)</span>
+<span class="key">Result:</span>
+<span class="formula-line">Cov(X, (Y−K)⁺) = [1 − N(K/σY)] · ρσXσY</span>
+<span class="key">Interpretation:</span><br>
+• <strong>ATM (K=0):</strong> N(0)=0.5 → Cov = ½ρσXσY — exactly half the linear covariance<br>
+• <strong>Deep OTM (K→∞):</strong> N(K/σY)→1 → Cov→0 (option rarely pays, barely co-moves with X)<br>
+• Used in option pricing and in deriving BSM via Cameron-Martin-Girsanov theorem`
+},
+{
+  id:'HW1.7', sec:'VaR', cat:'Subadditivity Proof', diff:5,
+  formulaIds:['var-es','port-var','normal'],
+  hint:{
+    formulas:`Under joint normality: L=L1+L2 ~ N(μ1+μ2, σ²p)
+σp = √(σ₁²+σ₂²+2ρσ₁σ₂)
+
+VaR(L)  = μ1+μ2 + zα·σp
+VaR(L1)+VaR(L2) = μ1+μ2 + zα·(σ₁+σ₂)
+
+Need to show: σp ≤ σ₁+σ₂`,
+    note:'Square both sides of σp ≤ σ₁+σ₂. It reduces to ρ ≤ 1, which is always true.'
+  },
+  q:'Suppose loss L = L₁ + L₂ where L₁ ~ N(μ₁,σ₁²) and L₂ ~ N(μ₂,σ₂²) are jointly normal. Prove that VaR(L; α) ≤ VaR(L₁; α) + VaR(L₂; α).',
+  a:`Since L₁, L₂ are jointly normal, L = L₁+L₂ is also normal:
+<span class="formula-line">L ~ N(μ₁+μ₂,  σ₁²+σ₂²+2ρσ₁σ₂)
+
+VaR(L)         = μ₁+μ₂ + zα·σp
+                 where σp = √(σ₁²+σ₂²+2ρσ₁σ₂)
+
+VaR(L₁)+VaR(L₂) = (μ₁+zασ₁) + (μ₂+zασ₂)
+                 = μ₁+μ₂ + zα·(σ₁+σ₂)</span>
+It suffices to show σp ≤ σ₁+σ₂:
+<span class="formula-line">σp ≤ σ₁+σ₂
+⟺ σ₁²+σ₂²+2ρσ₁σ₂ ≤ σ₁²+σ₂²+2σ₁σ₂   (square both sides)
+⟺ 2ρσ₁σ₂ ≤ 2σ₁σ₂
+⟺ ρ ≤ 1   ✓  (always true by definition of correlation)
+
+Therefore VaR(L; α) ≤ VaR(L₁; α) + VaR(L₂; α)  □</span>
+<div class="note">This proof confirms VaR <em>is</em> subadditive under joint normality. The deficiency only emerges for non-normal (e.g. discrete) distributions, as shown in Q2.2.</div>`
+},
+{
+  id:'HW2.2', sec:'VaR', cat:'Autocorrelation VaR', diff:5,
+  formulaIds:['sqrt-time','var-es'],
+  hint:{
+    formulas:`Var(Σ ΔPi) = σ²[N + 2(N−1)ρ + 2(N−2)ρ² + ... + 2ρ^{N-1}]
+
+VaR(99%, h) = z0.99 · √Var(Σ ΔPi)
+
+When ρ=0: reduces to Nσ² (standard √N rule)
+When ρ>0: variance LARGER than i.i.d.`,
+    note:'Expand Var(Σ ΔPi) using Cov(ΔPi,ΔPj) = σ²ρ^|i-j|. For first-order autocorrelation, only adjacent pairs contribute. Plug ρ=0.1, σ=3M, N=5 for part (b).'
+  },
+  q:'Daily P&L changes ΔPi have first-order autocorrelation ρ and variance σ². (a) Derive Var(Σᵢ ΔPᵢ) over N days as a function of N, σ², and ρ. (b) With ρ=0.1, σ=3M, N=5: compute the 99% 5-day VaR. Compare to the i.i.d. result.',
+  a:`<span class="key">(a) Derivation:</span>
+<span class="formula-line">Var(Σ ΔPi) = Σᵢ Var(ΔPi) + 2Σᵢ&lt;ⱼ Cov(ΔPi, ΔPj)
+           = Nσ² + 2Σᵢ&lt;ⱼ σ²ρ^|i-j|
+           = σ²[N + 2(N−1)ρ + 2(N−2)ρ² + ... + 2ρ^{N-1}]</span>
+When ρ=0: = Nσ² (standard i.i.d. result, gives √N scaling).<br>
+<span class="key">(b) Numerical (ρ=0.1, σ=3M, N=5):</span>
+<span class="formula-line">= 9[5 + 2(4)(0.1) + 2(3)(0.01) + 2(2)(0.001) + 2(1)(0.0001)]
+= 9[5 + 0.8 + 0.06 + 0.004 + 0.0002]
+= 9 × 5.8642 ≈ 52.78M²
+σ_5day = √52.78M ≈ $7.265M
+
+VaR(99%, 5d) = 2.326 × 7.265M ≈ <strong>$16.9M</strong></span>
+<span class="key">i.i.d. comparison:</span> 2.326 × 3M × √5 ≈ $15.6M
+<div class="warn">Positive autocorrelation adds ~$1.3M of risk. The standard √N scaling rule understates VaR when returns exhibit positive serial correlation — important in illiquid markets.</div>`
+}
+];
+
+/* ════════════════════════════════════════════════
+   STATE
+════════════════════════════════════════════════ */
+let grades = {};        // { qid: 'got'|'partial'|'miss' }
+let queue  = [];        // ordered list of QB indices for current session
+let cursor = 0;         // current position in queue
+let mode   = 'all';     // 'all'|'rand'|'miss'|'hard'
+let sectionFilter = 'all';
+
+/* ════════════════════════════════════════════════
+   SCREEN NAVIGATION
+════════════════════════════════════════════════ */
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+/* ════════════════════════════════════════════════
+   HOME
+════════════════════════════════════════════════ */
+function setMode(m) {
+  mode = m;
+  ['all','rand','miss','hard'].forEach(x => {
+    document.getElementById('mc-'+x).classList.toggle('selected', x===m);
+  });
+}
+
+function toggleFilter(el, f) {
+  sectionFilter = f;
+  document.querySelectorAll('#filter-chips .fchip').forEach(c => c.classList.remove('on'));
+  el.classList.add('on');
+}
+
+function updateHomeStats() {
+  const got  = Object.values(grades).filter(x=>x==='got').length;
+  const miss = Object.values(grades).filter(x=>x==='miss').length;
+  const done = Object.values(grades).length;
+  document.getElementById('hs-done').textContent = done;
+  document.getElementById('hs-got').textContent  = got;
+  document.getElementById('hs-miss').textContent = miss;
+}
+
+/* ════════════════════════════════════════════════
+   SESSION START
+════════════════════════════════════════════════ */
+function startSession() {
+  // filter by section
+  let pool = QB.filter(q => sectionFilter==='all' || q.sec===sectionFilter);
+
+  // filter by mode
+  if (mode==='miss')  pool = pool.filter(q => grades[q.id]==='miss' || grades[q.id]==='partial');
+  if (mode==='hard')  pool = pool.filter(q => q.diff >= 6);
+
+  if (pool.length === 0) {
+    alert('No questions match the current filter and mode. Try adjusting your selection.');
+    return;
+  }
+
+  if (mode==='rand') pool = pool.sort(()=>Math.random()-.5);
+  queue  = pool;
+  cursor = 0;
+  showScreen('exam');
+  renderFormulas();
+  renderQuestion();
+}
+
+/* ════════════════════════════════════════════════
+   FORMULA PANEL
+════════════════════════════════════════════════ */
+function renderFormulas(highlightIds=[]) {
+  const fp = document.getElementById('fp-body');
+  fp.innerHTML = FORMULA_SECTIONS.map((sec,i) => {
+    const isHighlighted = highlightIds.includes(sec.id);
+    const isOpen = isHighlighted || i===0;
+    return `<div class="fs-section" id="fssec-${sec.id}">
+      <div class="fs-sec-hdr ${isOpen?'open':''} ${isHighlighted?'highlighted':''}"
+           onclick="toggleFSec(this,'fssb-${sec.id}')">
+        ${sec.title}
+        <span class="arrow">▶</span>
+      </div>
+      <div class="fs-sec-body ${isOpen?'open':''}" id="fssb-${sec.id}">
+        <div class="fs-formula">${sec.content}</div>
+        ${sec.note ? `<div class="fs-note">${sec.note}</div>` : ''}
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function toggleFSec(hdr, bodyId) {
+  const open = hdr.classList.toggle('open');
+  document.getElementById(bodyId).classList.toggle('open', open);
+}
+
+function searchFormulas(q) {
+  document.querySelectorAll('.fs-section').forEach(sec => {
+    const txt = sec.textContent.toLowerCase();
+    sec.style.display = (!q || txt.includes(q.toLowerCase())) ? '' : 'none';
+  });
+}
+
+/* ════════════════════════════════════════════════
+   QUESTION RENDER
+════════════════════════════════════════════════ */
+function renderQuestion() {
+  const q  = queue[cursor];
+  const total = queue.length;
+  const pct = total > 1 ? (cursor/(total-1)*100).toFixed(0) : 100;
+  const graded = Object.keys(grades).length;
+
+  // topbar
+  document.getElementById('progress-label').textContent = `${cursor+1} / ${total}`;
+  document.getElementById('progress-fill').style.width  = pct+'%';
+  document.getElementById('q-idx-display').textContent  = `Question ${cursor+1} of ${total}`;
+  document.getElementById('btn-prev').disabled = cursor === 0;
+  document.getElementById('btn-next').textContent = cursor === total-1 ? 'Finish ✓' : 'Next →';
+
+  // score pills
+  const got  = Object.values(grades).filter(x=>x==='got').length;
+  const part = Object.values(grades).filter(x=>x==='partial').length;
+  const miss = Object.values(grades).filter(x=>x==='miss').length;
+  document.getElementById('pill-got').textContent  = `${got} ✓`;
+  document.getElementById('pill-part').textContent = `${part} ~`;
+  document.getElementById('pill-miss').textContent = `${miss} ✗`;
+
+  // highlight relevant formula sections
+  renderFormulas(q.formulaIds || []);
+  if (q.formulaIds && q.formulaIds.length > 0) {
+    setTimeout(()=>{
+      const el = document.getElementById('fssec-'+q.formulaIds[0]);
+      if (el) el.scrollIntoView({behavior:'smooth',block:'start'});
+    }, 100);
+  }
+
+  // diff badge
+  const diffLabel = q.diff<=3 ? 'Easy' : q.diff<=5 ? 'Medium' : 'Hard';
+  const diffClass = q.diff<=3 ? 'diff-e' : q.diff<=5 ? 'diff-m' : 'diff-h';
+
+  // existing grade?
+  const existingGrade = grades[q.id];
+  const gradeChipHtml = existingGrade ? `<span class="q-badge ${existingGrade==='got'?'diff-e':existingGrade==='partial'?'diff-m':'diff-h'}">${existingGrade==='got'?'✓ got it':existingGrade==='partial'?'~ partial':'✗ missed'}</span>` : '';
+
+  document.getElementById('q-body').innerHTML = `
+    <div class="q-section-label">${sectionNames[q.sec]||q.sec}</div>
+    <div class="q-num">Q${q.id}</div>
+    <div class="q-meta">
+      <span class="q-badge ${diffClass}">${diffLabel} · ${q.diff}/10</span>
+      <span class="q-badge cat-badge">${q.cat}</span>
+      ${gradeChipHtml}
+    </div>
+    <div class="q-text">${q.q}</div>
+
+    <!-- Hint -->
+    <button class="hint-reveal-btn" id="hint-btn" onclick="toggleHint()">
+      <span class="hb-icon">⌾</span>
+      <span>Show formula hint — which formulas apply to this question</span>
+      <span class="hb-chevron">▾</span>
+    </button>
+    <div class="hint-box" id="hint-box">
+      <div class="hb-label">Relevant formulas from the official sheet</div>
+      <div class="hb-formulas">${q.hint.formulas}</div>
+      <div class="hb-note">${q.hint.note}</div>
+    </div>
+
+    <!-- Answer toggle -->
+    <button class="answer-toggle" id="ans-btn" onclick="toggleAnswer()">
+      <span>💡</span>
+      <span>Reveal solution</span>
+      <span class="at-chevron">▾</span>
+    </button>
+    <div class="answer-box" id="ans-box">
+      <div class="answer-box-head">Solution</div>
+      <div class="answer-box-body">${q.a}</div>
+    </div>
+
+    <!-- Self-grade (shown after answer revealed) -->
+    <div id="grade-section" class="hidden">
+      <div style="font-size:11px;color:var(--ink4);margin-bottom:6px;font-family:var(--mono);text-transform:uppercase;letter-spacing:.08em">How did you do?</div>
+      <div class="grade-row">
+        <button class="grade-btn gb-got"  onclick="setGrade('got')">✓  Got it</button>
+        <button class="grade-btn gb-part" onclick="setGrade('partial')">~  Partial</button>
+        <button class="grade-btn gb-miss" onclick="setGrade('miss')">✗  Missed</button>
+      </div>
+    </div>
+  `;
+}
+
+const sectionNames = {
+  VaR:'Value at Risk', Portfolio:'Portfolio VaR',
+  Options:'Options & Greeks', Volatility:'Volatility Models',
+  Factor:'Factor Models / APT', Fixed:'Fixed Income', Stats:'Statistical Concepts'
+};
+
+function toggleHint() {
+  const btn = document.getElementById('hint-btn');
+  const box = document.getElementById('hint-box');
+  btn.classList.toggle('open');
+  box.classList.toggle('open');
+}
+
+function toggleAnswer() {
+  const btn  = document.getElementById('ans-btn');
+  const box  = document.getElementById('ans-box');
+  const open = box.classList.toggle('open');
+  btn.classList.toggle('open', open);
+  if (open) document.getElementById('grade-section').classList.remove('hidden');
+}
+
+/* ════════════════════════════════════════════════
+   GRADING & NAVIGATION
+════════════════════════════════════════════════ */
+function setGrade(g) {
+  const q = queue[cursor];
+  grades[q.id] = g;
+  updateHomeStats();
+  // brief visual feedback then advance
+  const btns = document.querySelectorAll('.grade-btn');
+  btns.forEach(b => b.style.opacity = '.4');
+  setTimeout(() => navigate(1), 350);
+}
+
+function navigate(dir) {
+  const next = cursor + dir;
+  if (next < 0) return;
+  if (next >= queue.length) {
+    showResults();
+    return;
+  }
+  cursor = next;
+  document.getElementById('q-body').scrollTop = 0;
+  renderQuestion();
+}
+
+function goHome() {
+  updateHomeStats();
+  showScreen('home');
+}
+
+/* ════════════════════════════════════════════════
+   RESULTS
+════════════════════════════════════════════════ */
+function showResults() {
+  const got  = queue.filter(q=>grades[q.id]==='got').length;
+  const part = queue.filter(q=>grades[q.id]==='partial').length;
+  const miss = queue.filter(q=>grades[q.id]==='miss').length;
+
+  document.getElementById('rs-got').textContent  = got;
+  document.getElementById('rs-part').textContent = part;
+  document.getElementById('rs-miss').textContent = miss;
+  document.getElementById('res-subtitle').textContent =
+    `${queue.length} questions · ${got} correct · ${((got/queue.length)*100).toFixed(0)}% mastery`;
+
+  document.getElementById('rb-list').innerHTML = queue.map(q => {
+    const g = grades[q.id];
+    const chipClass = g==='got'?'sp-got':g==='partial'?'sp-part':g?'sp-miss':'';
+    const chipLabel = g==='got'?'✓ got':g==='partial'?'~ partial':g?'✗ missed':'—';
+    return `<div class="rb-item">
+      <span class="rb-id">Q${q.id}</span>
+      <span class="rb-text">${q.q.slice(0,70)}…</span>
+      ${g ? `<span class="rb-chip ${chipClass}">${chipLabel}</span>` : ''}
+    </div>`;
+  }).join('');
+
+  updateHomeStats();
+  showScreen('results');
+}
+
+function reviewMissed() {
+  const missed = QB.filter(q => grades[q.id]==='miss'||grades[q.id]==='partial');
+  if (missed.length===0) { alert('Nothing to review — all answered correctly!'); return; }
+  queue = missed;
+  cursor = 0;
+  showScreen('exam');
+  renderFormulas();
+  renderQuestion();
+}
+
+/* ════════════════════════════════════════════════
+   INIT
+════════════════════════════════════════════════ */
+updateHomeStats();
+</script>
+</body>
+</html>
